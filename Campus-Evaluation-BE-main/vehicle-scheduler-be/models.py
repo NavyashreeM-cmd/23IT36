@@ -1,22 +1,18 @@
 from pydantic import BaseModel, Field
 
-
-class Depots(BaseModel):
-    ID: int
+class Depot(BaseModel):
+    id: int
     mechanicHours: int
 
 
 class VehicleTaskCreate(BaseModel):
-    """Client input. Backend generates the taskid."""
-
     duration: float = Field(..., gt=0)
-    impact: float
+    impact: float = Field(..., gt=0)
 
 
 class VehicleTask(VehicleTaskCreate):
-    """Backend output including generated taskid."""
-
     taskid: str
 
-    
 
+class ScheduledTask(VehicleTask):
+    depot_id: int
